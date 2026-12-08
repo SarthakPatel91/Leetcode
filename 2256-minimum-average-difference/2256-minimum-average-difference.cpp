@@ -3,27 +3,26 @@ public:
     typedef long long ll;
     int minimumAverageDifference(vector<int>& nums) {
         int n = nums.size();
-        vector<ll> prefix(n);
+        ll prefix = 0;
+        ll totalsum = 0;
 
-        prefix[0] = nums[0];
+        for (int i = 0; i < n; i++)
+            totalsum += nums[i];
 
-        for (int i = 1; i < n; i++) {
-            prefix[i] = prefix[i - 1] + nums[i];
-        }
-
-        ll totalsum = prefix[n - 1];
         int ans = INT_MAX;
 
         int idx;
 
         for (int i = 0; i < n; i++) {
+            prefix += nums[i];
+
             int avgDiff;
 
             if (i != n - 1)
-                avgDiff = abs(prefix[i] / (i + 1) -
-                              (totalsum - prefix[i]) / (n - i - 1));
+                avgDiff =
+                    abs(prefix / (i + 1) - (totalsum - prefix) / (n - i - 1));
             else
-                avgDiff = prefix[i] / n;
+                avgDiff = prefix / n;
 
             if (ans > avgDiff) {
                 ans = avgDiff;
