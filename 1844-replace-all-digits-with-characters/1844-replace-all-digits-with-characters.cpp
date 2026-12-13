@@ -6,7 +6,8 @@ public:
         for (int i = 1; i < n; i++) {
             if (isdigit(s[i])) {
                 int shift = s[i] - '0';
-                s[i] = char(s[i - 1] + shift);
+
+                s[i] = (s[i - 1] + shift);
             }
         }
         return s;
